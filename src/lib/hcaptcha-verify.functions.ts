@@ -9,7 +9,7 @@ import { z } from "zod";
 const InputSchema = z.object({ token: z.string().min(10).max(4000) });
 
 export const verifyHCaptcha = createServerFn({ method: "POST" })
-  .inputValidator((raw) => InputSchema.parse(raw))
+  .validator((raw) => InputSchema.parse(raw))
   .handler(async ({ data }) => {
     const secret = process.env.HCAPTCHA_SECRET;
     // No secret configured in the current environment → treat as pass but
